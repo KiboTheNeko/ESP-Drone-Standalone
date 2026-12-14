@@ -1,0 +1,5 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "camera_daughter")(type "KiCad")(uri "${KIPRJMOD}/lib/camera_daughter.kicad_sym")(options "")(descr "Camera daughter board symbols"))
+	(lib (name "esp32_dron")(type "KiCad")(uri "${KIPRJMOD}/../lib/esp32_dron.kicad_sym")(options "")(descr "Main drone project symbols"))
+)

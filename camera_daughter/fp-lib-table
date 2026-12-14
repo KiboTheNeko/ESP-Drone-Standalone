@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "camera_daughter")(type "KiCad")(uri "${KIPRJMOD}/lib/camera_daughter.pretty")(options "")(descr "Camera daughter board footprints"))
+	(lib (name "esp32_dron")(type "KiCad")(uri "${KIPRJMOD}/../lib/esp32_dron.pretty")(options "")(descr "Main drone project footprints"))
+)
