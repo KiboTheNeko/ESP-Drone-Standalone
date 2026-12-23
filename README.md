@@ -1,3 +1,32 @@
+# Standalone ESP32 drone boards
+
+My own KiCad boards for a small ESP32 drone, added to a fork of Circuit Digest's [ESP-Drone](https://github.com/Circuit-Digest/ESP-Drone). The flight board is also the drone's frame, with the motors mounted at its corners.
+
+| Flight board, front | Flight board, back |
+| --- | --- |
+| ![Front of the flight board](images/flight-board-front.png) | ![Back of the flight board](images/flight-board-back.png) |
+
+| Camera board, front | Camera board, back |
+| --- | --- |
+| ![Front of the camera board](images/camera-board-front.png) | ![Back of the camera board](images/camera-board-back.png) |
+
+The images are drawn from the boards' Gerber files. The boards have not been manufactured yet.
+
+**Flight board:** 58 mm, two layers. ESP32-WROOM-32D, MPU-6050 motion sensor, FT231XQ USB serial with automatic reset, AMS1117-3.3 regulator, USB-C and LiPo power switched by a P-channel MOSFET, and four AO3400A motor drivers with flyback diodes.
+
+**Camera board:** 43 mm, two layers. Connects an ESP32-S3 camera module to the flight board over a serial link.
+
+| Files | Designer |
+| --- | --- |
+| [`esp32_dron.kicad_sch`](esp32_dron.kicad_sch), [`esp32_dron.kicad_pcb`](esp32_dron.kicad_pcb) | This fork: flight board |
+| [`camera_daughter/`](camera_daughter/) | This fork: camera board |
+| [`Hardware/`](Hardware/), including its schematic images | Circuit Digest: the original ESP-Drone board |
+| [`Firmware/`](Firmware/) | Circuit Digest: the original firmware |
+
+The original project's README follows.
+
+---
+
 # ESP-Drone
 
 <img src="https://github.com/Circuit-Digest/ESP-Drone/blob/8e10ca8f1701dee8f7fa0e6d4f82067c9e87177b/Tittle%20Image.png" width="" alt="alt_text" title="image_tooltip">
