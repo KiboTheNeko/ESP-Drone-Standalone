@@ -10,11 +10,58 @@ My own KiCad boards for a small ESP32 drone, added to a fork of Circuit Digest's
 | --- | --- |
 | ![Front of the camera board](images/camera-board-front.png) | ![Back of the camera board](images/camera-board-back.png) |
 
-The images are drawn from the boards' Gerber files. The boards have not been manufactured yet.
+The images are drawn from the boards' own copper, solder mask, silkscreen and drill layers. The boards have not been manufactured or tested yet.
 
-**Flight board:** 58 mm, two layers. ESP32-WROOM-32D, MPU-6050 motion sensor, FT231XQ USB serial with automatic reset, AMS1117-3.3 regulator, USB-C and LiPo power switched by a P-channel MOSFET, and four AO3400A motor drivers with flyback diodes.
+**Flight board:** 58 mm, two layers. ESP32-WROOM-32D, MPU-6050 motion sensor, FT231XQ USB serial with automatic reset, TLV1117LV33 low-dropout regulator, USB-C and LiPo power switched by a P-channel MOSFET, and four AO3400A motor drivers with B5819W Schottky flyback diodes. There is no LiPo charger on the board.
 
 **Camera board:** 43 mm, two layers. Connects an ESP32-S3 camera module to the flight board over a serial link.
+
+### Flight board revision 2 (2026-12-28)
+
+| Part of the board | Before | Now |
+| --- | --- | --- |
+| USB-C data pins | D+ and D- swapped on one side, so USB worked one way up only | Both sides match |
+| SBUS receiver input | The inverter output was not connected to the ESP32 | Connected to GPIO17. The MPU-6050 interrupt moved to GPIO16 |
+| Camera board link | No connector | New header J6 |
+| 3.3 V regulator (U2) | AMS1117-3.3, which needs more headroom than one LiPo cell gives | TLV1117LV33, same footprint |
+| Flyback diodes (D1-D4) | 1N4148W, 150 mA | B5819W, 1 A Schottky, same footprint |
+| MPU-6050 charge pump capacitor (C12) | 0.1 uF | 2.2 nF, as the datasheet asks |
+| Battery copper to the motors | 0.25 mm tracks, up to about 200 mOhm | Copper pours, about 22 mOhm at worst |
+| Ground | Pour on the back only | Pours on both sides, joined by extra vias |
+
+The resistances are calculated from the board's copper (35 um), not measured. The silkscreen on the back still says V1.
+
+**Buying U2:** use the Texas Instruments TLV1117LV33DCYR (LCSC C15578). A part sold by JSMSEMI under the same number (LCSC C48937499) needs about 1.2 V of headroom and has the same problem as the AMS1117.
+
+**J6 camera link**
+
+| Pin | Signal |
+| --- | --- |
+| 1 | GND |
+| 2 | 5 V on the camera board. Not connected on the flight board |
+| 3 | Camera TX to GPIO23 |
+| 4 | GPIO5 to camera RX |
+
+Pin 2 is open on purpose. The camera module's 5 V pin is also an output when its own USB is plugged in, and it would feed the flight board's LiPo. Power the camera separately, or add a 5 V boost converter and a series diode first.
+
+**Firmware pins:** the original firmware uses a different pinout. Set these before flashing:
+
+| Function | GPIO |
+| --- | --- |
+| Motors 1, 2, 3, 4 | 12, 13, 14, 15 |
+| MPU-6050 interrupt | 16 |
+| SBUS receiver | 17 |
+| Battery voltage | 32 |
+| LEDs | 18, 19 |
+| Camera link RX, TX | 23, 5 |
+
+**Check before ordering**
+
+- KiCad's DRC reports no unconnected nets and 6 errors, all inside the USB-C footprint. Its two locating holes are drawn as plated holes with no copper ring; change them to non-plated (NPTH) and compare the 0.18 mm spacing there with your manufacturer's limits.
+- FSYNC (pin 11) on the MPU-6050 is unconnected. The datasheet says to ground it when it is unused.
+- GPIO14 can pulse while the ESP32 boots, so motor 3 may twitch. Remove the propellers when testing.
+- The USB data lines have no ESD protection.
+- The camera header and a battery pour sit close to the ESP32 antenna. Their effect on Wi-Fi range has not been checked.
 
 | Files | Designer |
 | --- | --- |

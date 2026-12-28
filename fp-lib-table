@@ -1,4 +1,5 @@
 (fp_lib_table
 	(version 7)
 	(lib (name "esp32_dron")(type "KiCad")(uri "${KIPRJMOD}/lib/esp32_dron.pretty")(options "")(descr "Footprints del proyecto ESP32 Dron (exactos de LCSC/JLCPCB)"))
+	(lib (name "camera_daughter")(type "KiCad")(uri "${KIPRJMOD}/camera_daughter/lib/camera_daughter.pretty")(options "")(descr "Camera daughter board footprints (J6 header)"))
 )

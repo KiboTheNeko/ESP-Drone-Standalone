@@ -6603,6 +6603,30 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "pin_header_254_4pin" (pin_names hide) (in_bom yes) (on_board yes)
+    (property "Reference" "J" (at 3.54 5.08 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "pin_header_254_4pin" (at 3.54 -5.08 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "camera_daughter:pin_header_254_4pin" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://en.wikipedia.org/wiki/Pin_header" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (symbol "pin_header_254_4pin_1_1"
+      (rectangle (start -2.54 5.08) (end 2.54 -5.08)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (pin passive line (at -5.08 3.81 0) (length 2.54)
+        (name "Pin_1" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at -5.08 1.27 0) (length 2.54)
+        (name "Pin_2" (effects (font (size 1.27 1.27))))
+        (number "2" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at -5.08 -1.27 0) (length 2.54)
+        (name "Pin_3" (effects (font (size 1.27 1.27))))
+        (number "3" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at -5.08 -3.81 0) (length 2.54)
+        (name "Pin_4" (effects (font (size 1.27 1.27))))
+        (number "4" (effects (font (size 1.27 1.27)))))
+    )
+  )
 	)
 	(text "Power: LiPo Connection -> 3V3"
 		(exclude_from_sim no)
@@ -6616,6 +6640,15 @@
 		)
 		(uuid "59302607-588c-49dc-8122-a46ea3b23872")
 	)
+	(text "Camera link: pin for pin to J6 (MAIN_LINK) on the camera board. Pin 3: camera TX to IO23. Pin 4: IO5 to camera RX. Pin 2 (5 V) is left open on purpose, see README."
+	(at 190.5 215.9 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+	)
+	(uuid "0aa70cfb-71f8-48ce-84c1-e2bb6d3b7218")
+)
 	(junction
 		(at 378.46 62.23)
 		(diameter 0)
@@ -6731,12 +6764,6 @@
 		(uuid "77c715cc-6de4-439d-ad15-c01870d22c69")
 	)
 	(junction
-		(at 144.78 39.37)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7b46b711-4ae6-409f-b1bd-5efc5ebbbece")
-	)
-	(junction
 		(at 60.96 38.1)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6801,12 +6828,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bd3ded62-3666-497a-9e70-c0bc01c05478")
-	)
-	(junction
-		(at 144.78 44.45)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bf03e58c-1f1a-4761-afce-156d069a1d9b")
 	)
 	(junction
 		(at 184.15 64.77)
@@ -6898,6 +6919,12 @@
 		(color 0 0 0 0)
 		(uuid "fcdf6c50-7f21-4cb9-8b91-2683f4432624")
 	)
+	(junction
+	(at 132.08 95.25)
+	(diameter 0)
+	(color 0 0 0 0)
+	(uuid "401b9311-7258-40c5-9e4f-aa120d716969")
+)
 	(no_connect
 		(at 88.9 180.34)
 		(uuid "01343ccb-73a5-49d1-aafb-85454dc692c6")
@@ -6951,10 +6978,6 @@
 		(uuid "4ca2ed63-5f10-4255-a283-dd4e02b79173")
 	)
 	(no_connect
-		(at 88.9 139.7)
-		(uuid "4d1a8b54-60ff-4dd1-b2c0-d25e76604d63")
-	)
-	(no_connect
 		(at 58.42 147.32)
 		(uuid "57a4ae15-ac1d-49dc-b5bf-edf58702121f")
 	)
@@ -6977,10 +7000,6 @@
 	(no_connect
 		(at 214.63 27.94)
 		(uuid "7815858c-5b87-4425-9fac-c2a35424f94c")
-	)
-	(no_connect
-		(at 88.9 160.02)
-		(uuid "78b3fd02-395a-4ad1-83f6-7518e65e2d5c")
 	)
 	(no_connect
 		(at 195.58 90.17)
@@ -7054,6 +7073,10 @@
 		(at 195.58 95.25)
 		(uuid "f5084313-9cbb-4ac8-8d55-8edaf3792362")
 	)
+	(no_connect
+	(at 115.57 201.93)
+	(uuid "82dbda2e-7035-4352-9a5c-f043c6f3150b")
+)
 	(wire
 		(pts
 			(xy 43.18 175.26) (xy 58.42 175.26)
@@ -7243,16 +7266,6 @@
 			(type default)
 		)
 		(uuid "146441df-9eae-4c66-8182-cd5abf9f9e83")
-	)
-	(wire
-		(pts
-			(xy 144.78 46.99) (xy 144.78 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "14eb6177-9929-47ab-9f51-34957bb512c7")
 	)
 	(wire
 		(pts
@@ -7956,13 +7969,23 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 93.98) (xy 132.08 96.52)
+			(xy 132.08 93.98) (xy 132.08 95.25)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "585fa1be-c3d1-4567-875c-06101605f7d8")
+	)
+	(wire
+		(pts
+			(xy 132.08 95.25) (xy 132.08 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f5738001-5ef9-466f-8f89-00f727747039")
 	)
 	(wire
 		(pts
@@ -8946,16 +8969,6 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 39.37) (xy 149.86 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b3ad335e-990b-4b68-8569-84ef333e09b9")
-	)
-	(wire
-		(pts
 			(xy 370.84 33.02) (xy 370.84 26.67)
 		)
 		(stroke
@@ -9173,16 +9186,6 @@
 			(type default)
 		)
 		(uuid "c7971f71-ecc5-49a3-9699-20e69b2bfb8a")
-	)
-	(wire
-		(pts
-			(xy 144.78 44.45) (xy 149.86 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c81365a3-f004-45c1-9ffe-d23f6b219faa")
 	)
 	(wire
 		(pts
@@ -9566,16 +9569,6 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 41.91) (xy 144.78 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e85eb9f8-0bbe-4d7d-9fac-9094b3b5f5b1")
-	)
-	(wire
-		(pts
 			(xy 43.18 162.56) (xy 58.42 162.56)
 		)
 		(stroke
@@ -9834,6 +9827,66 @@
 		)
 		(uuid "ff1df2bc-e6d3-489a-bd4d-928e7f0d092d")
 	)
+	(wire
+	(pts
+		(xy 132.08 95.25) (xy 138.43 95.25)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "a95e12f7-57d2-4448-97fc-d6d2f766be4e")
+)
+	(wire
+	(pts
+		(xy 115.57 204.47) (xy 107.95 204.47)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "635e334b-a180-4b84-b085-475a22d869be")
+)
+	(wire
+	(pts
+		(xy 115.57 207.01) (xy 107.95 207.01)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "63bd6a0f-0ca6-4828-bdf3-c35828ca3ecd")
+)
+	(wire
+	(pts
+		(xy 115.57 199.39) (xy 107.95 199.39)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "faee6484-d440-48d9-aaa4-8cd3db16e51a")
+)
+	(wire
+	(pts
+		(xy 88.9 139.7) (xy 97.79 139.7)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "6aab4e0d-f3e0-42f7-bd3c-57d2180f8ed3")
+)
+	(wire
+	(pts
+		(xy 88.9 160.02) (xy 97.79 160.02)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "c203d112-f463-4179-9910-507552a6c71a")
+)
 	(label "SDA"
 		(at 33.02 210.82 180)
 		(effects
@@ -10084,16 +10137,6 @@
 		)
 		(uuid "592a8ab8-a079-49b9-8848-1b0175f86256")
 	)
-	(label "USB_DM"
-		(at 149.86 44.45 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5ce7daac-19fe-4002-827c-393e85109c3d")
-	)
 	(label "ESP32_RX_IN"
 		(at 204.47 69.85 180)
 		(effects
@@ -10184,16 +10227,6 @@
 		)
 		(uuid "795be735-5ec7-4ab5-8469-0639a89d67a1")
 	)
-	(label "USB_DP"
-		(at 149.86 39.37 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7d24f982-bfba-430d-88e0-61b09c22794f")
-	)
 	(label "IO0"
 		(at 134.62 246.38 0)
 		(effects
@@ -10223,16 +10256,6 @@
 			(justify right bottom)
 		)
 		(uuid "86e010f0-1ed1-4967-a617-fab72fcab4f1")
-	)
-	(label "SBUS"
-		(at 97.79 165.1 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "90538783-0c6e-4cd4-806f-d947d44a8db7")
 	)
 	(label "+BATT"
 		(at 300.99 76.2 0)
@@ -10353,16 +10376,6 @@
 			(justify right bottom)
 		)
 		(uuid "b17dc843-edf9-471b-8b3b-fe292c108482")
-	)
-	(label "MPUINT"
-		(at 97.79 162.56 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b197b74e-294d-4500-a403-41d2b4e3dc80")
 	)
 	(label "+3.3V"
 		(at 233.68 113.03 0)
@@ -10584,6 +10597,116 @@
 		)
 		(uuid "fba8fa6e-93e3-4464-8841-e694e646dc49")
 	)
+	(label "USB_DP"
+		(at 144.78 39.37 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "de7f663a-a69f-4574-a718-4dfcc392a30c")
+	)
+	(label "USB_DM"
+		(at 144.78 41.91 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3368e9e7-7905-4f02-a358-dcd37d8460cd")
+	)
+	(label "USB_DP"
+		(at 144.78 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "075c54fe-4de3-49dd-888d-ff11d453fa4b")
+	)
+	(label "USB_DM"
+		(at 144.78 46.99 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "89dea442-52ab-423c-a511-b57bb4a16ebf")
+	)
+	(label "SBUS"
+		(at 138.43 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "64c228e2-7ff2-420c-9a90-f647dff76e81")
+	)
+	(label "IO23"
+		(at 107.95 204.47 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "20d1aead-d297-4ccd-b1f0-038768741542")
+	)
+	(label "IO5"
+		(at 107.95 207.01 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "193b051e-e8a5-4066-8b63-80e41839797c")
+	)
+	(label "IO23"
+		(at 97.79 139.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "87a27aef-a6d5-40f7-b74b-a4a110396889")
+	)
+	(label "IO5"
+		(at 97.79 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c71790ec-025b-4f83-a5b6-0237d2b1daae")
+	)
+	(label "SBUS"
+		(at 97.79 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "076869d7-f46f-4de4-b8b5-5569a1ba2054")
+	)
+	(label "MPUINT"
+		(at 97.79 165.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "46500b81-a482-4c45-bb04-77c0e5802680")
+	)
 	(symbol
 		(lib_id "power:GND")
 		(at 232.41 41.91 90)
@@ -10804,7 +10927,7 @@
 				)
 			)
 		)
-		(property "Value" "AMS1117-3.3"
+		(property "Value" "TLV1117LV33"
 			(at 81.28 27.94 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10825,7 +10948,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Low-Dropout-Regulators-LDO_AMS_AMS1117-3-3_AMS1117-3-3_C6186.html"
+		(property "Datasheet" "https://www.ti.com/lit/gpn/TLV1117LV"
 			(at 81.28 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -10847,7 +10970,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Advanced Monolithic Systems"
+		(property "Manufacturer" "Texas Instruments"
 			(at 81.28 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -10858,7 +10981,7 @@
 				)
 			)
 		)
-		(property "MPN" "AMS1117-3.3"
+		(property "MPN" "TLV1117LV33DCYR"
 			(at 81.28 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -10869,7 +10992,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C6186"
+		(property "LCSC Part" "C15578"
 			(at 81.28 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -11198,7 +11321,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N4148W"
+		(property "Value" "B5819W"
 			(at 289.306 31.496 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11220,7 +11343,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Switching-Diode_1N4148W_C81598.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C8598.html"
 			(at 276.86 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -11231,7 +11354,7 @@
 				)
 			)
 		)
-		(property "Description" "1N4148W"
+		(property "Description" "1A 40V Schottky diode, SOD-123"
 			(at 287.02 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -11242,7 +11365,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "ST(先科)"
+		(property "Manufacturer" "Jiangsu Changjing"
 			(at 274.32 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -11253,7 +11376,7 @@
 				)
 			)
 		)
-		(property "MPN" "1N4148W"
+		(property "MPN" "B5819W SL"
 			(at 271.78 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -11264,7 +11387,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C81598"
+		(property "LCSC Part" "C8598"
 			(at 269.24 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -16188,7 +16311,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N4148W"
+		(property "Value" "B5819W"
 			(at 357.886 86.106 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16210,7 +16333,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Switching-Diode_1N4148W_C81598.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C8598.html"
 			(at 345.44 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -16221,7 +16344,7 @@
 				)
 			)
 		)
-		(property "Description" "1N4148W"
+		(property "Description" "1A 40V Schottky diode, SOD-123"
 			(at 355.6 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -16232,7 +16355,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "ST(先科)"
+		(property "Manufacturer" "Jiangsu Changjing"
 			(at 342.9 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -16243,7 +16366,7 @@
 				)
 			)
 		)
-		(property "MPN" "1N4148W"
+		(property "MPN" "B5819W SL"
 			(at 340.36 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -16254,7 +16377,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C81598"
+		(property "LCSC Part" "C8598"
 			(at 337.82 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -17419,7 +17542,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "0.1u"
+		(property "Value" "2.2n"
 			(at 238.252 106.426 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17441,7 +17564,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C107082.html"
 			(at 254 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -17452,7 +17575,7 @@
 				)
 			)
 		)
-		(property "Description" "100nF (104) ±10% 50V"
+		(property "Description" "2.2nF (222) ±10% 50V X7R"
 			(at 243.84 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -17474,7 +17597,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB222"
 			(at 259.08 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -17485,7 +17608,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C14663"
+		(property "LCSC Part" "C107082"
 			(at 261.62 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -18039,7 +18162,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N4148W"
+		(property "Value" "B5819W"
 			(at 289.306 86.106 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18061,7 +18184,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Switching-Diode_1N4148W_C81598.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C8598.html"
 			(at 276.86 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -18072,7 +18195,7 @@
 				)
 			)
 		)
-		(property "Description" "1N4148W"
+		(property "Description" "1A 40V Schottky diode, SOD-123"
 			(at 287.02 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -18083,7 +18206,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "ST(先科)"
+		(property "Manufacturer" "Jiangsu Changjing"
 			(at 274.32 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -18094,7 +18217,7 @@
 				)
 			)
 		)
-		(property "MPN" "1N4148W"
+		(property "MPN" "B5819W SL"
 			(at 271.78 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -18105,7 +18228,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C81598"
+		(property "LCSC Part" "C8598"
 			(at 269.24 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -18550,7 +18673,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N4148W"
+		(property "Value" "B5819W"
 			(at 359.156 32.766 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18572,7 +18695,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Switching-Diode_1N4148W_C81598.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C8598.html"
 			(at 346.71 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -18583,7 +18706,7 @@
 				)
 			)
 		)
-		(property "Description" "1N4148W"
+		(property "Description" "1A 40V Schottky diode, SOD-123"
 			(at 356.87 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -18594,7 +18717,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "ST(先科)"
+		(property "Manufacturer" "Jiangsu Changjing"
 			(at 344.17 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -18605,7 +18728,7 @@
 				)
 			)
 		)
-		(property "MPN" "1N4148W"
+		(property "MPN" "B5819W SL"
 			(at 341.63 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -18616,7 +18739,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C81598"
+		(property "LCSC Part" "C8598"
 			(at 339.09 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -22268,6 +22391,177 @@
 			)
 		)
 	)
+	(symbol
+	(lib_name "pin_header_254_4pin")
+	(lib_id "camera_daughter:pin_header_254_4pin")
+	(at 120.65 203.2 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "1c02d0fe-90ff-438e-ad48-0e3f373127ca")
+	(property "Reference" "J6"
+		(at 120.65 199.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "CAM_LINK"
+		(at 120.65 207.01 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "camera_daughter:pin_header_254_4pin"
+		(at 120.65 203.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 120.65 203.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(pin "1"
+	(uuid "79a27265-dfe3-4c01-b9a8-432321133c61")
+)
+	(pin "2"
+	(uuid "e9f8f912-71ad-424f-bda6-8c4557ac77b3")
+)
+	(pin "3"
+	(uuid "cf6ade13-273a-4bcc-9949-7254923f666d")
+)
+	(pin "4"
+	(uuid "1663a0ce-52ad-4c47-82b7-e10a09a2c8d8")
+)
+	(instances
+		(project "esp32_dron"
+			(path "/e52f2c5a-2945-448c-99fc-92c978e280e1"
+				(reference "J6")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol
+	(lib_name "power:GND")
+	(lib_id "power:GND")
+	(at 107.95 199.39 270)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "ec19dd46-d341-47ed-b4b4-0c8d1c0b8b3f")
+	(property "Reference" "#PWR0101"
+		(at 107.95 195.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "GND"
+		(at 107.95 203.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 107.95 199.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 107.95 199.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(pin "1"
+	(uuid "30bb7e0b-cb87-46fd-8c72-f5f7fc6ac178")
+)
+	(instances
+		(project "esp32_dron"
+			(path "/e52f2c5a-2945-448c-99fc-92c978e280e1"
+				(reference "#PWR0101")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol_instances
+		(path "/e52f2c5a-2945-448c-99fc-92c978e280e1/097a676d-5b37-4933-bea3-929cfe6cc457"
+			(reference "U2")
+			(unit 1)
+			(value "TLV1117LV33")
+			(footprint "esp32_dron:SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR")
+		)
+		(path "/e52f2c5a-2945-448c-99fc-92c978e280e1/8c7ae12a-1128-4627-a7b5-f7827e75bcaf"
+			(reference "C12")
+			(unit 1)
+			(value "2.2n")
+			(footprint "esp32_dron:C0603")
+		)
+		(path "/e52f2c5a-2945-448c-99fc-92c978e280e1/0b118f8f-715f-4ea2-aa85-938f53753f36"
+			(reference "D1")
+			(unit 1)
+			(value "B5819W")
+			(footprint "esp32_dron:SOD-123F_L2.7-W1.6-LS3.8-RD")
+		)
+		(path "/e52f2c5a-2945-448c-99fc-92c978e280e1/aa614911-35df-4dfd-b703-40956122deda"
+			(reference "D2")
+			(unit 1)
+			(value "B5819W")
+			(footprint "esp32_dron:SOD-123F_L2.7-W1.6-LS3.8-RD")
+		)
+		(path "/e52f2c5a-2945-448c-99fc-92c978e280e1/9d160121-cd8a-483d-a79d-9f2177431842"
+			(reference "D3")
+			(unit 1)
+			(value "B5819W")
+			(footprint "esp32_dron:SOD-123F_L2.7-W1.6-LS3.8-RD")
+		)
+		(path "/e52f2c5a-2945-448c-99fc-92c978e280e1/7033cb0c-4941-4186-a82f-fa7083e20eb9"
+			(reference "D4")
+			(unit 1)
+			(value "B5819W")
+			(footprint "esp32_dron:SOD-123F_L2.7-W1.6-LS3.8-RD")
+		)
+		(path "/e52f2c5a-2945-448c-99fc-92c978e280e1/1c02d0fe-90ff-438e-ad48-0e3f373127ca"
+			(reference "J6")
+			(unit 1)
+			(value "CAM_LINK")
+			(footprint "camera_daughter:pin_header_254_4pin")
+		)
+		(path "/e52f2c5a-2945-448c-99fc-92c978e280e1/ec19dd46-d341-47ed-b4b4-0c8d1c0b8b3f"
+			(reference "#PWR0101")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+)
 	(sheet_instances
 		(path "/"
 			(page "1")
